@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+
+:root {
+    color-scheme: light dark;
+    --bg: #FFF7F8;
+    --surface: #FCE8EC;
+    --border: #E9B8C5;
+    --text: #351C26;
+    --text-muted: #795461;
+    --accent: #D93665;
+    --cta-bg: #B91F50;
+    --cta-text: #FFFFFF;
+    --cta-bg-hover: #94183F;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #151214;
+        --surface: #231C20;
+        --border: #59414B;
+        --text: #F9EDF1;
+        --text-muted: #C4AAB4;
+        --accent: #FF91AD;
+        --cta-bg: #FF91AD;
+        --cta-text: #351C26;
+        --cta-bg-hover: #FFB3C4;
+    }
+}
+
+@theme inline {
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-border: var(--border);
+    --color-text: var(--text);
+    --color-muted: var(--text-muted);
+    --color-accent: var(--accent);
+    --color-cta: var(--cta-bg);
+    --color-cta-hover: var(--cta-bg-hover);
+    --color-cta-text: var(--cta-text);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 0.5rem 1rem;
+    background: #fff;
+    color: #000;
+    transform: translateY(-100%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+main:focus {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}

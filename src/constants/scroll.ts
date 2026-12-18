@@ -1,0 +1,1 @@
+export const SCROLL_LERP = 0.15;
