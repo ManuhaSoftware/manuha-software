@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import styles from './Layout.module.css';
+import NavBar from './NavBar';
+import Footer from './Footer';
 
 type LayoutProps = {
     children: ReactNode;
@@ -7,30 +9,14 @@ type LayoutProps = {
 
 function Layout({ children }: LayoutProps) {
     return (
-        <>
+        <div className={styles.layout}>
             <a className="skip-link" href="#main-content">Skip to main content</a>
-            <header>
-                <Link to="/">ManuhaSoftware</Link>
-                <nav aria-label="Primary">
-                    <ul>
-                        <li><NavLink to="/" end>Home</NavLink></li>
-                        <li><NavLink to="/saas-kit">SaaS Kit</NavLink></li>
-                    </ul>
-                </nav>
-            </header>
-            <main id="main-content" tabIndex={-1}>
+            <NavBar />
+            <main id="main-content" tabIndex={-1} className={styles.main}>
                 {children}
             </main>
-            <footer>
-                <nav aria-label="Legal">
-                    <ul>
-                        <li><NavLink to="/privacy">Privacy</NavLink></li>
-                        <li><NavLink to="/terms">Terms</NavLink></li>
-                    </ul>
-                </nav>
-                <p>&copy; {new Date().getFullYear()} ManuhaSoftware</p>
-            </footer>
-        </>
+            <Footer />
+        </div>
     );
 }
 

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
-
 :root {
     color-scheme: light dark;
+    
     --bg: #FFF7F8;
     --surface: #FCE8EC;
     --border: #E9B8C5;
@@ -12,11 +12,13 @@
     --cta-bg: #B91F50;
     --cta-text: #FFFFFF;
     --cta-bg-hover: #94183F;
+
+    --navbar-height: 4rem;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --bg: #151214;
+        --bg: #0c0c0c;
         --surface: #231C20;
         --border: #59414B;
         --text: #F9EDF1;
@@ -43,6 +45,10 @@
 body {
     background: var(--bg);
     color: var(--text);
+}
+
+html {
+    scroll-padding-top: var(--navbar-height);
 }
 
 .skip-link {
