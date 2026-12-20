@@ -1,10 +1,8 @@
-import styles from './LegalPage.module.css';
-
 function TermsPage() {
     return (
-        <article className={styles.legalDoc}>
+        <article className="prose-page max-w-[65ch] [--section-gap:1.75rem]">
             <header className="mb-8">
-                <h1>Manuha Software - Commercial Starter Kit License</h1>
+                <h1 className="text-[2rem]">Manuha Software - Commercial Starter Kit License</h1>
 
                 <p className="text-sm text-muted">
                     Copyright © <time dateTime="2026">2026</time> Manuha Software (Dominik Zalewa). All rights reserved.

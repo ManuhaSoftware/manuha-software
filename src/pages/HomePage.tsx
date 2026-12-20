@@ -1,16 +1,16 @@
 import { Link } from 'react-router-dom';
-import styles from './HomePage.module.css';
 import { CONTACT_EMAIL } from '../constants/site';
+import WaitListForm from '../components/WaitListForm';
 
 function HomePage() {
     return (
-        <div className={styles.page}>
+        <div className="prose-page [--section-gap:3rem]">
             <section aria-labelledby="hero-heading">
                 <h1 id="hero-heading">A .NET 10 + React SaaS foundation you can understand.</h1>
                 <p>Includes auth, tenant isolation, clean architecture, and AI-agent-ready docs.</p>
 
-                <p>Form Here</p>
-                <p className="text-sm text-muted">$99 Founding pre-order vs. $199 regular. One email at launch.</p>
+                <WaitListForm />
+                <p className="mt-3 text-sm text-muted">$99 Founding pre-order vs. $199 regular. One email at launch.</p>
 
                 <p>
                     <Link to="/saas-kit">See what&apos;s inside <span aria-hidden="true">→</span></Link>

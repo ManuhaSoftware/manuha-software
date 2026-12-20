@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import styles from './SaasKitPage.module.css';
+import WaitListForm from '../components/WaitListForm';
 
 function SaasKitPage() {
     return (
-        <article className={styles.page}>
+        <article className="prose-page">
             <header className="mb-12">
                 <p className="text-sm font-semibold uppercase tracking-wide text-muted">Manuha Core</p>
                 <h1>Lightweight .NET 10 + React B2B SaaS starter kit.</h1>
@@ -12,8 +12,8 @@ function SaasKitPage() {
                 </p>
 
                 <div className="mt-6 rounded-md border border-border p-5">
-                    <p>Form Here</p>
-                    <p className="mt-3 mb-0! text-sm">
+                    <WaitListForm />
+                    <p className="mt-3 mb-0 text-sm">
                         <strong>$99 Founding launch price</strong> with code <code>FOUNDING50</code> (regular $199). One email at launch.
                     </p>
                 </div>
