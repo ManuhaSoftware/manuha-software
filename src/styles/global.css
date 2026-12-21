@@ -13,6 +13,13 @@
     --cta-text: #FFFFFF;
     --cta-bg-hover: #94183F;
 
+    --font-normal: 'Quicksand Variable', Verdana, sans-serif;
+    --font-heading: 'Oswald Variable', sans-serif;
+    --font-mono: 'Martian Mono', monospace;
+
+    --line: color-mix(in srgb, var(--accent) 60%, transparent);
+    --shadow-color: rgb(53 28 38 / 0.18);
+
     --navbar-height: 4rem;
 }
 
@@ -27,6 +34,8 @@
         --cta-bg: #FF91AD;
         --cta-text: #351C26;
         --cta-bg-hover: #FFB3C4;
+
+        --shadow-color: rgb(0 0 0 / 0.6);
     }
 }
 
@@ -40,6 +49,23 @@
     --color-cta: var(--cta-bg);
     --color-cta-hover: var(--cta-bg-hover);
     --color-cta-text: var(--cta-text);
+
+    --font-sans: var(--font-normal);
+    --color-line: var(--line);
+}
+
+@layer base {
+    body {
+        font-family: var(--font-normal);
+    }
+
+    h1, h2, h3, h4, h5, h6, .heading {
+        font-family: var(--font-heading);
+    }
+
+    code, kbd, pre, samp, .mono {
+        font-family: var(--font-mono);
+    }
 }
 
 body {
