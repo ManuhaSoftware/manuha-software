@@ -1,41 +1,77 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { CONTACT_EMAIL } from '../constants/site';
 import WaitListForm from '../components/WaitListForm';
+import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
+
+gsap.registerPlugin(ScrollTrigger);
 
 function HomePage() {
+    const pageRef = useRef<HTMLDivElement>(null);
+    const heroSectionRef = useRef<HTMLElement>(null);
+    const aboutSectionRef = useRef<HTMLElement>(null);
+    const reducedMotion = usePrefersReducedMotion();
+
+    useGSAP(
+        () => {
+            if (reducedMotion) return;
+
+            const blocks: Array<{ target: HTMLElement | null; start: string }> = [
+                { target: heroSectionRef.current, start: 'top bottom' },
+                { target: aboutSectionRef.current, start: 'center bottom' },
+            ];
+
+            for (const { target, start } of blocks) {
+                if (!target) continue;
+
+                gsap.from(target, {
+                    y: 20,
+                    opacity: 0,
+                    duration: 0.55,
+                    ease: 'power2.out',
+                    clearProps: 'transform,opacity',
+                    scrollTrigger: {
+                        trigger: target,
+                        start,
+                        once: true,
+                    },
+                });
+            }
+        },
+        { scope: pageRef, dependencies: [reducedMotion] }
+    );
+
     return (
-        <div className="prose-page [--section-gap:3rem]">
-            <section aria-labelledby="hero-heading">
-                <h1 id="hero-heading">A .NET 10 + React SaaS foundation you can understand.</h1>
-                <p>Includes auth, tenant isolation, clean architecture, and AI-agent-ready docs.</p>
+        <div ref={pageRef} className="prose-page [--section-gap:3rem]">
+            <section ref={heroSectionRef} aria-labelledby="hero-heading">
+                <h1 id="hero-heading">
+                    Manuha Core - a .NET 10 + React SaaS foundation you can understand and extend.
+                </h1>
+                <p>
+                    Start with authentication, tenant isolation, and a pragmatic architecture already in place. No bloated framework, unnecessary abstractions, or weeks spent rebuilding the basics.
+                </p>
+                <p>
+                    Built for developers who want to work with their own codebase - whether they're writing code themselves or using AI coding agents.
+                </p>
 
                 <WaitListForm />
-                <p className="mt-3 text-sm text-muted">$99 Founding pre-order vs. $199 regular. One email at launch.</p>
 
-                <p>
-                    <Link to="/saas-kit">See what&apos;s inside <span aria-hidden="true">→</span></Link>
+                <p className="mt-4">
+                    <Link to="/saas-kit">
+                        See what's planned <span aria-hidden="true">→</span>
+                    </Link>
                 </p>
+
             </section>
 
-            <section aria-labelledby="why-heading">
-                <h2 id="why-heading">Why this exists</h2>
-                <ul>
-                    <li>
-                        <strong>Skip the boilerplate:</strong> Multi-tenant auth, EF Core isolation, and React setup already wired.
-                    </li>
-                    <li>
-                        <strong>Built for humans & AI agents:</strong> Clean conventions and structured context so Cursor and Claude Code actually follow your architecture.
-                    </li>
-                    <li>
-                        <strong>Own the code:</strong> No black-box SaaS wrappers, no monthly subscription. One-time purchase, private GitHub repo.
-                    </li>
-                </ul>
-            </section>
-
-            <section aria-labelledby="about-heading">
+            <section ref={aboutSectionRef} aria-labelledby="about-heading">
                 <h2 id="about-heading">About Manuha Software</h2>
                 <p>
-                    Manuha Software is an independent studio building lightweight, production-ready developer tools and custom MVPs. Manuha Core is our first release. Curious about a custom MVP sprint? <a href={`mailto:${CONTACT_EMAIL}`}>Get in touch</a>.
+                    Manuha Software is an independent Polish studio building developer tools and custom software. Manuha Core is our first release.{' '}
+                    <a href={`mailto:${CONTACT_EMAIL}`}>Get in touch</a>.
                 </p>
             </section>
         </div>

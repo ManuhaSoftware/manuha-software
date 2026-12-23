@@ -8,7 +8,7 @@
     color-scheme: light dark;
 
     --bg: #FFF7F8;
-    --surface: #FCE8EC;
+    --surface: #fce8ed;
     --border: #E9B8C5;
     --text: #351C26;
     --text-muted: #795461;
@@ -36,10 +36,10 @@
         --border: #59414B;
         --text: #F9EDF1;
         --text-muted: #C4AAB4;
-        --accent: #FF91AD;
-        --cta-bg: #FF91AD;
+        --accent: #ff919c;
+        --cta-bg: #ff919e;
         --cta-text: #351C26;
-        --cta-bg-hover: #FFB3C4;
+        --cta-bg-hover: #ffcab3;
 
         --shadow-color: rgb(0 0 0 / 0.6);
     }

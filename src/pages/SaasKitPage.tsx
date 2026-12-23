@@ -1,58 +1,102 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import WaitListForm from '../components/WaitListForm';
+import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
+
+gsap.registerPlugin(ScrollTrigger);
 
 function SaasKitPage() {
+    const pageRef = useRef<HTMLElement>(null);
+    const headerRef = useRef<HTMLElement>(null);
+    const plannedRef = useRef<HTMLElement>(null);
+    const audienceRef = useRef<HTMLElement>(null);
+    const notForRef = useRef<HTMLElement>(null);
+    const pricingRef = useRef<HTMLElement>(null);
+    const reducedMotion = usePrefersReducedMotion();
+
+    useGSAP(
+        () => {
+            if (reducedMotion) return;
+
+            const blocks: Array<{ target: HTMLElement | null; start: string }> = [
+                { target: headerRef.current, start: 'top bottom' },
+                { target: plannedRef.current, start: 'center bottom' },
+                { target: audienceRef.current, start: 'center bottom' },
+                { target: notForRef.current, start: 'center bottom' },
+                { target: pricingRef.current, start: 'center bottom' },
+            ];
+
+            for (const { target, start } of blocks) {
+                if (!target) continue;
+
+                gsap.from(target, {
+                    y: 20,
+                    opacity: 0,
+                    duration: 0.55,
+                    ease: 'power2.out',
+                    clearProps: 'transform,opacity',
+                    scrollTrigger: {
+                        trigger: target,
+                        start,
+                        once: true,
+                    },
+                });
+            }
+        },
+        { scope: pageRef, dependencies: [reducedMotion] }
+    );
+
     return (
-        <article className="prose-page">
-            <header className="mb-12">
-                <p className="text-sm font-semibold uppercase tracking-wide text-muted">Manuha Core</p>
-                <h1>Lightweight .NET 10 + React B2B SaaS starter kit.</h1>
+        <article ref={pageRef} className="prose-page">
+            <header ref={headerRef} className="mb-12">
+                <h1>Manuha Core</h1>
+                <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                    .NET 10 + React B2B SaaS starter kit
+                </p>
                 <p className="text-lg">
-                    Skip weeks of auth, multi-tenancy, and architecture setup. Own the source code and ship straight to production.
+                    Skip weeks of rebuilding authentication, multi-tenancy, and application infrastructure. Own the source code, understand the architecture, and start building your product.
                 </p>
 
-                <div className="mt-6 rounded-md border border-border p-5">
-                    <WaitListForm />
-                    <p className="mt-3 mb-0 text-sm">
-                        <strong>$99 Founding launch price</strong> with code <code>FOUNDING50</code> (regular $199). One email at launch.
-                    </p>
-                </div>
+                <WaitListForm />
             </header>
 
-            <section aria-labelledby="whats-included">
-                <h2 id="whats-included">What&apos;s inside</h2>
-
+            <section ref={plannedRef} aria-labelledby="planned-for-v1">
+                <h2 id="planned-for-v1">Planned for v1</h2>
                 <ul>
-                    <li>
-                        <strong>Multi-tenancy & auth:</strong> Tenant isolation via EF Core query filters, authentication, and role-based access wired out of the box.
-                    </li>
-                    <li>
-                        <strong>.NET 10 backend:</strong> Clean, pragmatic architecture with minimal abstractions so you can extend it without fighting a framework.
-                    </li>
-                    <li>
-                        <strong>React + TypeScript frontend:</strong> Fast Vite setup with routing, typed API integration, and clean CSS Modules.
-                    </li>
-                    <li>
-                        <strong>AI-agent-ready docs:</strong> Structured conventions and context files so tools like Cursor and Claude Code follow your architecture.
-                    </li>
+                    <li>Authentication and authorization, with clearly documented flows.</li>
+                    <li>Tenant isolation through EF Core query filters, with tests demonstrating isolation.</li>
+                    <li>Background job processing through Hangfire.</li>
+                    <li>Stripe webhook handling with idempotency.</li>
+                    <li>Docker Compose for local development.</li>
+                    <li>AI-agent instructions and conventions for Cursor and Claude Code.</li>
                 </ul>
             </section>
 
-            <section aria-labelledby="who-its-for">
-                <h2 id="who-its-for">Who it&apos;s for</h2>
-
+            <section ref={audienceRef} aria-labelledby="who-its-for">
+                <h2 id="who-its-for">Who it's for</h2>
                 <ul>
                     <li>Solo founders and indie developers building a B2B SaaS on .NET and React.</li>
-                    <li>Small teams and agencies delivering custom internal tools or client MVPs faster.</li>
+                    <li>Small teams and agencies delivering custom internal tools or client MVPs.</li>
                 </ul>
             </section>
 
-            <section aria-labelledby="pricing-license">
-                <h2 id="pricing-license">Pricing & License</h2>
+            <section ref={notForRef} aria-labelledby="not-for">
+                <h2 id="not-for">And NOT for</h2>
+                <ul>
+                    <li>Developers looking for a no-code SaaS builder.</li>
+                    <li>Projects using a different backend or frontend stack.</li>
+                    <li>Teams looking for a fully managed SaaS platform.</li>
+                </ul>
+            </section>
 
+            <section ref={pricingRef} aria-labelledby="pricing-license">
+                <h2 id="pricing-license">Pricing & License</h2>
                 <ul>
                     <li>
-                        <strong>One-time payment:</strong> $99 Founding launch price with <code>FOUNDING50</code> ($199 regular). No monthly subscription.
+                        <strong>One-time payment:</strong> $99 Founding launch price with <code>FOUNDING50</code> code ($199 regular). No monthly subscription.
                     </li>
                     <li>
                         <strong>Unlimited End Products:</strong> Build and monetize as many SaaS apps or client projects as you want.
@@ -62,15 +106,9 @@ function SaasKitPage() {
                     </li>
                 </ul>
                 <p>
-                    Read the full <Link to="/terms">commercial license terms</Link>.
+                    Read the full <Link to="/terms">commercial license terms</Link> to know what you can do.
                 </p>
             </section>
-
-            <footer className="mt-12 border-t border-border pt-6">
-                <Link to="/">
-                    <span aria-hidden="true">←</span> Back to home
-                </Link>
-            </footer>
         </article>
     );
 }

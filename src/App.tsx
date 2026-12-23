@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ReactLenis } from 'lenis/react';
+import ScrollTriggerSync from './utils/ScrollToTriggerSync';
 import './styles/global.css';
 import Layout from './components/Layout';
 import ScrollToTop from './components/ScrollToTop';
@@ -16,6 +17,7 @@ function App() {
     const content = (
         <BrowserRouter>
             <ScrollToTop />
+            {!reducedMotion && <ScrollTriggerSync />}
             <Layout>
                 <Routes>
                     <Route path="/" element={<HomePage />} />
@@ -32,7 +34,7 @@ function App() {
     }
 
     return (
-        <ReactLenis root options={{ lerp: SCROLL_LERP }}>
+        <ReactLenis root options={{ lerp: SCROLL_LERP, autoRaf: false }}>
             {content}
         </ReactLenis>
     );
