@@ -16,65 +16,15 @@
         opacity: 0.75;
     }
 
-    .navItem {
-        color: var(--text);
-        background-color: transparent;
-        transition: background-color 180ms ease, opacity 150ms ease;
-    }
-
-    .navLabel {
-        display: inline-block;
-        transform-origin: center;
-        transition: transform 200ms ease, opacity 150ms ease;
-    }
-
-    .navItem.active .navLabel {
-        color: var(--accent);
-    }
-
-    .navItem:active {
-        background-color: color-mix(in srgb, var(--text) 18%, var(--surface) 82%);
-    }
-
-    .navItem:active .navLabel {
-        transform: scale(0.95);
-        opacity: 0.8;
-    }
-
     @media (hover: hover) and (pointer: fine) {
         .brand:hover:not(:active) {
             color: color-mix(in srgb, var(--accent) 82%, white);
         }
-
-        .navItem:hover {
-            background-color: color-mix(in srgb, var(--text) 11%, var(--surface) 89%);
-        }
-
-        .navItem:hover .navLabel {
-            transform: scale(1.1);
-        }
-
-        .navItem:hover:active {
-            background-color: color-mix(in srgb, var(--text) 20%, var(--surface) 80%);
-        }
-
-        .navItem:hover:active .navLabel {
-            transform: scale(0.95);
-            opacity: 0.8;
-        }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .brand,
-        .navItem,
-        .navLabel {
+        .brand {
             transition: none;
-        }
-
-        .navItem:hover .navLabel,
-        .navItem:active .navLabel,
-        .navItem:hover:active .navLabel {
-            transform: none;
         }
     }
 }

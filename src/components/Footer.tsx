@@ -1,28 +1,59 @@
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { faGithub, faLinkedin, faXTwitter } from '@fortawesome/free-brands-svg-icons';
+import ManuhaLogo from '../assets/MANUHALogo.svg?react';
 import styles from './Footer.module.css';
-import { SOCIAL_LINKS } from '../constants/site';
+import { CONTACT_EMAIL, SOCIAL_LINKS } from '../constants/site';
+
+const SOCIAL_ICONS: Record<string, IconDefinition> = {
+    X: faXTwitter,
+    LinkedIn: faLinkedin,
+    GitHub: faGithub,
+};
+
+const HEADING_CLASS = 'heading mb-4 text-sm font-semibold tracking-wider text-text uppercase';
+const LIST_CLASS = 'flex flex-col gap-3';
+const LINK_CLASS = 'inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-text hover:underline';
 
 function Footer() {
     return (
         <footer className={`${styles.footer} border-t border-line bg-surface`}>
-            <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 sm:flex-row sm:items-start sm:justify-between sm:py-12">
-                <div className="flex flex-col gap-3">
-                    <LinkOrBrand />
-                    <p className="text-sm text-muted">© {new Date().getFullYear()} Manuha Software</p>
+            <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[2fr_1fr_1fr]">
+                <div className="flex max-w-sm flex-col gap-4">
+                    <Link to="/" className="inline-flex items-center gap-2 self-start">
+                        <ManuhaLogo aria-hidden="true" className="h-8 w-8 shrink-0" />
+                        <span className="heading text-xl font-bold tracking-tight text-text">Manuha Software</span>
+                    </Link>
+                    <p className="text-sm text-muted-foreground">
+                        Independent studio building developer tools and custom MVPs.
+                    </p>
                 </div>
-                <div className="flex w-full flex-wrap justify-around gap-y-6 sm:w-auto sm:justify-start sm:gap-x-16">
-                    <nav aria-label="Footer">
-                        <ul className="flex flex-col gap-2.5 text-sm">
-                            <li><NavLink to="/privacy" className="text-muted transition-colors hover:text-text">Privacy</NavLink></li>
-                            <li><NavLink to="/terms" className="text-muted transition-colors hover:text-text">Terms</NavLink></li>
+
+                <div className="grid grid-cols-2 gap-8 md:contents">
+                    <nav aria-labelledby="footer-legal-heading">
+                        <h2 id="footer-legal-heading" className={HEADING_CLASS}>Legal</h2>
+                        <ul className={LIST_CLASS}>
+                            <li><NavLink to="/privacy" className={LINK_CLASS}>Privacy Policy</NavLink></li>
+                            <li><NavLink to="/terms" className={LINK_CLASS}>Terms &amp; License</NavLink></li>
                         </ul>
                     </nav>
-                    <nav aria-label="Social">
-                        <ul className="flex flex-col gap-2.5 text-sm">
-                            {SOCIAL_LINKS.map((link) => {
+
+                    <nav aria-labelledby="footer-connect-heading">
+                        <h2 id="footer-connect-heading" className={HEADING_CLASS}>Connect</h2>
+                        <ul className={LIST_CLASS}>
+                            <li>
+                                <a href={`mailto:${CONTACT_EMAIL}`} className={LINK_CLASS}>
+                                    <FontAwesomeIcon icon={faEnvelope} fixedWidth />
+                                    Email
+                                </a>
+                            </li>
+                            {SOCIAL_LINKS.map(function (link) {
                                 return (
                                     <li key={link.name}>
-                                        <a href={link.href} className="text-muted transition-colors hover:text-text">
+                                        <a href={link.href} className={LINK_CLASS}>
+                                            <FontAwesomeIcon icon={SOCIAL_ICONS[link.name]} fixedWidth />
                                             {link.name}
                                         </a>
                                     </li>
@@ -32,12 +63,14 @@ function Footer() {
                     </nav>
                 </div>
             </div>
+
+            <div className="border-t border-border">
+                <p className="mx-auto max-w-6xl px-4 py-5 text-sm text-muted-foreground">
+                    &copy; {new Date().getFullYear()} Manuha Software. All rights reserved.
+                </p>
+            </div>
         </footer>
     );
-}
-
-function LinkOrBrand() {
-    return <span className="font-heading text-base tracking-wide text-text">Manuha Software</span>;
 }
 
 export default Footer;
