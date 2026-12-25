@@ -1,0 +1,30 @@
+@layer components {
+    .navbar {
+        box-shadow: 0 4px 16px var(--shadow-color);
+    }
+
+    .line {
+        background: linear-gradient(to right, transparent, var(--line) 25%, var(--line) 75%, transparent);
+    }
+
+    .brand {
+        color: var(--text);
+        transition: color 200ms ease, opacity 150ms ease;
+    }
+
+    .brand:active {
+        opacity: 0.75;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .brand:hover:not(:active) {
+            color: color-mix(in srgb, var(--accent) 82%, white);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .brand {
+            transition: none;
+        }
+    }
+}

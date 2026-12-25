@@ -1,0 +1,5 @@
+@layer components {
+    .footer {
+        box-shadow: 0 -8px 24px var(--shadow-color);
+    }
+}

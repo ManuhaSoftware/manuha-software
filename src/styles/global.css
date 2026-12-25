@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+:root {
+    color-scheme: light dark;
+
+    --bg: #FFF7F8;
+    --surface: #fce8ed;
+    --border: #E9B8C5;
+    --text: #351C26;
+    --text-muted: #795461;
+    --accent: #D93665;
+    --cta-bg: #B91F50;
+    --cta-text: #FFFFFF;
+    --cta-bg-hover: #94183F;
+
+    --font-normal: 'Quicksand Variable', Verdana, sans-serif;
+    --font-heading: 'Oswald Variable', sans-serif;
+    --font-mono: 'Martian Mono', monospace;
+
+    --line: color-mix(in srgb, var(--accent) 60%, transparent);
+    --shadow-color: rgb(53 28 38 / 0.18);
+    --hover: color-mix(in srgb, var(--text) 11%, var(--surface) 89%);
+
+    --navbar-height: 4rem;
+    --radius: 0.625rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0c0c0c;
+        --surface: #231C20;
+        --border: #59414B;
+        --text: #F9EDF1;
+        --text-muted: #C4AAB4;
+        --accent: #ff919c;
+        --cta-bg: #ff919e;
+        --cta-text: #351C26;
+        --cta-bg-hover: #ffcab3;
+
+        --shadow-color: rgb(0 0 0 / 0.6);
+    }
+}
+
+@theme inline {
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-border: var(--border);
+    --color-text: var(--text);
+    --color-brand: var(--accent);
+    --color-cta: var(--cta-bg);
+    --color-cta-hover: var(--cta-bg-hover);
+    --color-cta-text: var(--cta-text);
+    --color-line: var(--line);
+
+    --font-sans: var(--font-normal);
+    --font-heading: 'Oswald Variable', sans-serif;
+
+    --color-background: var(--bg);
+    --color-foreground: var(--text);
+    --color-card: var(--surface);
+    --color-card-foreground: var(--text);
+    --color-popover: var(--surface);
+    --color-popover-foreground: var(--text);
+    --color-primary: var(--cta-bg);
+    --color-primary-foreground: var(--cta-text);
+    --color-secondary: var(--surface);
+    --color-secondary-foreground: var(--text);
+    --color-muted: var(--hover);
+    --color-muted-foreground: var(--text-muted);
+    --color-accent: var(--hover);
+    --color-accent-foreground: var(--text);
+    --color-destructive: #B42318;
+    --color-input: var(--border);
+    --color-ring: var(--accent);
+
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+    body {
+        font-family: var(--font-normal);
+    }
+
+    h1, h2, h3, h4, h5, h6, .heading {
+        font-family: var(--font-heading);
+    }
+
+    code, kbd, pre, samp, .mono {
+        font-family: var(--font-mono);
+    }
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+html {
+    scroll-padding-top: var(--navbar-height);
+}
+
+@layer components {
+    .prose-page {
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 2rem 1rem 4rem;
+        line-height: 1.6;
+    }
+
+    .prose-page section {
+        margin-bottom: var(--section-gap, 2.75rem);
+    }
+
+    .prose-page h1 {
+        font-size: 2.25rem;
+        font-weight: 700;
+        line-height: 1.15;
+        margin-bottom: 1rem;
+    }
+
+    .prose-page h2 {
+        font-size: 1.375rem;
+        font-weight: 600;
+        line-height: 1.3;
+        margin-bottom: 0.75rem;
+    }
+
+    .prose-page p {
+        margin-bottom: 0.75rem;
+    }
+
+    .prose-page ul {
+        list-style: disc;
+        padding-left: 1.25rem;
+        margin: 0.5rem 0 1rem;
+    }
+
+    .prose-page li {
+        margin-bottom: 0.5rem;
+    }
+
+    .prose-page a {
+        color: var(--cta-bg);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .prose-page a:hover {
+        text-decoration: none;
+    }
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 0.5rem 1rem;
+    background: #fff;
+    color: #000;
+    transform: translateY(-100%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+main:focus {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-state="open"],
+    [data-state="closed"] {
+        animation-duration: 0.01ms !important;
+    }
+}
