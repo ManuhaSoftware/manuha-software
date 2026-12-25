@@ -114,7 +114,7 @@ function PrivacyPage() {
 
                 <ul>
                     <li>
-                        <strong>Waitlist emails:</strong> Sending launch notifications and the founding discount code, based on your consent under Art. 6(1)(a) GDPR. You provide consent by ticking an initially unchecked checkbox and confirming your email address through a confirmation email. Every marketing email contains an unsubscribe link.
+                        <strong>Waitlist emails</strong> (launch notifications and the founding discount code): based on your consent, Art. 6(1)(a) GDPR. You give it by ticking an unticked checkbox and confirming your address through a confirmation email, and every launch email contains an unsubscribe link.
                     </li>
                     <li>
                         <strong>Repository access and product fulfillment:</strong> Processing your order and providing access to the purchased Product, necessary for the performance of our contract with you under Art. 6(1)(b) GDPR.
