@@ -18,24 +18,24 @@ const MOBILE_LINK_CLASS = 'block rounded-lg px-4 py-3 text-lg font-medium hover:
 
 function NavBar() {
     const [open, setOpen] = useState(false);
-    const headerRef = useRef<HTMLElement>(null);
+    // const headerRef = useRef<HTMLElement>(null);
     const lenis = useLenis();
     const reducedMotion = usePrefersReducedMotion();
 
-    useGSAP(
-        () => {
-            if (reducedMotion || !headerRef.current) return;
+    // useGSAP(
+    //     () => {
+    //         if (reducedMotion || !headerRef.current) return;
 
-            gsap.from(headerRef.current, {
-                y: -20,
-                opacity: 0,
-                duration: 0.55,
-                ease: 'power2.out',
-                clearProps: 'transform,opacity',
-            });
-        },
-        { scope: headerRef, dependencies: [reducedMotion] }
-    );
+    //         gsap.from(headerRef.current, {
+    //             y: -20,
+    //             opacity: 0,
+    //             duration: 0.55,
+    //             ease: 'power2.out',
+    //             clearProps: 'transform,opacity',
+    //         });
+    //     },
+    //     { scope: headerRef, dependencies: [reducedMotion] }
+    // );
 
     useEffect(function () {
         if (!lenis || !open) {
@@ -50,7 +50,7 @@ function NavBar() {
     }, [open, lenis]);
 
     return (
-        <header ref={headerRef} className={`${styles.navbar} fixed inset-x-0 top-0 z-40 h-(--navbar-height) bg-surface/70 backdrop-blur-md`}>
+        <header /* ref={headerRef} */ className={`${styles.navbar} fixed inset-x-0 top-0 z-40 h-(--navbar-height) bg-surface/70 backdrop-blur-md`}>
             <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-2 px-3 sm:gap-6 sm:px-4">
                 <Link to="/" aria-label="Manuha Software" className={`${styles.brand} inline-flex min-w-0 items-center gap-1.5 p-1 whitespace-nowrap sm:gap-2`}>
                     <ManuhaLogo aria-hidden="true" className="h-7 w-7 shrink-0 sm:h-9 sm:w-9" />

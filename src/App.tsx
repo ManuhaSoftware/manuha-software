@@ -8,6 +8,7 @@ import HomePage from './pages/HomePage';
 import SaasKitPage from './pages/SaasKitPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
+import ConfirmPage from './pages/ConfirmPage';
 import usePrefersReducedMotion from './hooks/usePrefersReducedMotion';
 import { SCROLL_LERP } from './constants/scroll';
 
@@ -24,6 +25,7 @@ function App() {
                     <Route path="/saas-kit" element={<SaasKitPage />} />
                     <Route path="/privacy" element={<PrivacyPage />} />
                     <Route path="/terms" element={<TermsPage />} />
+                    <Route path="/confirm" element={<ConfirmPage />} />
                 </Routes>
             </Layout>
         </BrowserRouter>
