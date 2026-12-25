@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, /* useRef, */useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useLenis } from 'lenis/react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
+// import gsap from 'gsap';
+// import { useGSAP } from '@gsap/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars } from '@fortawesome/free-solid-svg-icons';
 import ManuhaLogo from '../assets/MANUHALogo.svg?react';
 import styles from './NavBar.module.css';
 import { NAV_LINKS } from '../constants/site';
-import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
+// import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { Button } from '@/components/ui/button';
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from '@/components/ui/navigation-menu';
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -20,7 +20,7 @@ function NavBar() {
     const [open, setOpen] = useState(false);
     // const headerRef = useRef<HTMLElement>(null);
     const lenis = useLenis();
-    const reducedMotion = usePrefersReducedMotion();
+    // const reducedMotion = usePrefersReducedMotion();
 
     // useGSAP(
     //     () => {
